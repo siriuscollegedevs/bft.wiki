@@ -47,3 +47,6 @@ _К каждой странице прикреплены ссылки на ст�
 [Страница расширенного поиска](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=389-3848&t=GtcRhxnKLNoh0T6y-0):```/directories/employees/search```
 
 [Страница истории изменений](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=388-2206&t=GtcRhxnKLNoh0T6y-0):```/directories/employees/history/:id```
+
+
+## Заявки
