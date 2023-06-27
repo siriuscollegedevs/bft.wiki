@@ -14,39 +14,39 @@ _К каждой странице прикреплены ссылки на ст�
 
 ### Список учетных записей
 
-[Главная страница списка учетных записей ](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=389-2490&t=GtcRhxnKLNoh0T6y-0): ```/directories/accounts```
+[Главная страница списка учетных записей ](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=389-2490&t=GtcRhxnKLNoh0T6y-0): ```/accounts```
 
-[Главная страница списка учетных записей с архивными записями](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=525-10798&t=GtcRhxnKLNoh0T6y-0): ```/directories/accounts/archive```
+[Главная страница списка учетных записей с архивными записями](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=525-10798&t=GtcRhxnKLNoh0T6y-0): ```/accounts/archive```
 
-[Страница с формой создания/редактирования записи](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=365-2998&t=GtcRhxnKLNoh0T6y-0): ```/directories/accounts/:id```
+[Страница с формой создания/редактирования записи](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=365-2998&t=GtcRhxnKLNoh0T6y-0): ```/accounts/:id```
 
-[Страница расширенного поиска](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=389-3848&t=GtcRhxnKLNoh0T6y-0):```/directories/accounts/search```
+[Страница расширенного поиска](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=389-3848&t=GtcRhxnKLNoh0T6y-0):```/accounts/search```
 
-[Страница истории изменений](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=388-2206&t=GtcRhxnKLNoh0T6y-0):```/directories/accounts/history/:id```
+[Страница истории изменений](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=388-2206&t=GtcRhxnKLNoh0T6y-0):```/accounts/history/:id```
 
 ### Список объектов Фонда
 
-[Главная страница списка объектов Фонда](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=389-2293&t=GtcRhxnKLNoh0T6y-0): ```/directories/objects```
+[Главная страница списка объектов Фонда](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=389-2293&t=GtcRhxnKLNoh0T6y-0): ```/objects```
 
-[Главная страница списка объектов Фонда с архивными записями](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=525-12971&t=GtcRhxnKLNoh0T6y-0): ```/directories/objects/archive```
+[Главная страница списка объектов Фонда с архивными записями](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=525-12971&t=GtcRhxnKLNoh0T6y-0): ```/objects/archive```
 
-[Страница с формой создания/редактирования записи](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=365-3038&t=GtcRhxnKLNoh0T6y-0): ```/directories/objects/:id```
+[Страница с формой создания/редактирования записи](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=365-3038&t=GtcRhxnKLNoh0T6y-0): ```/objects/:id```
 
-[Страница расширенного поиска](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=389-3848&t=GtcRhxnKLNoh0T6y-0):```/directories/objects/search```
+[Страница расширенного поиска](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=389-3848&t=GtcRhxnKLNoh0T6y-0):```/objects/search```
 
-[Страница истории изменений](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=388-2206&t=GtcRhxnKLNoh0T6y-0):```/directories/objects/history/:id```
+[Страница истории изменений](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=388-2206&t=GtcRhxnKLNoh0T6y-0):```/objects/history/:id```
 
 ### Список закрепления сотрудников
 
-[Главная страница списка закрепления сотрудников](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=525-13414&t=GtcRhxnKLNoh0T6y-0): ```/directories/employees```
+[Главная страница списка закрепления сотрудников](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=525-13414&t=GtcRhxnKLNoh0T6y-0): ```/employees```
 
-[Главная страница списка закрепления сотрудников с архивными записями](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=525-13728&t=GtcRhxnKLNoh0T6y-0): ```/directories/employees/archive```
+[Главная страница списка закрепления сотрудников с архивными записями](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=525-13728&t=GtcRhxnKLNoh0T6y-0): ```/employees/archive```
 
-[Страница с формой создания/редактирования записи](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=365-3115&t=GtcRhxnKLNoh0T6y-0): ```/directories/employees/:id```
+[Страница с формой создания/редактирования записи](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=365-3115&t=GtcRhxnKLNoh0T6y-0): ```/employees/:id```
 
-[Страница расширенного поиска](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=389-3848&t=GtcRhxnKLNoh0T6y-0):```/directories/employees/search```
+[Страница расширенного поиска](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=389-3848&t=GtcRhxnKLNoh0T6y-0):```/employees/search```
 
-[Страница истории изменений](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=388-2206&t=GtcRhxnKLNoh0T6y-0):```/directories/employees/history/:id```
+[Страница истории изменений](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=388-2206&t=GtcRhxnKLNoh0T6y-0):```/employees/history/:id```
 
 
 ## Заявки
