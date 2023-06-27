@@ -40,7 +40,7 @@ _К каждой странице прикреплены ссылки на ст�
 
 [Главная страница списка закрепления сотрудников](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=525-13414&t=GtcRhxnKLNoh0T6y-0): ```/directories/employees```
 
-[Главная страница списка закрепления сотрудников](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=525-13728&t=GtcRhxnKLNoh0T6y-0): ```/directories/employees/archive```
+[Главная страница списка закрепления сотрудников с архивными записями](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=525-13728&t=GtcRhxnKLNoh0T6y-0): ```/directories/employees/archive```
 
 [Страница с формой создания/редактирования записи](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=365-3115&t=GtcRhxnKLNoh0T6y-0): ```/directories/employees/:id```
 
@@ -50,3 +50,16 @@ _К каждой странице прикреплены ссылки на ст�
 
 
 ## Заявки
+[Главная страница заявок](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=203-280&t=DwmryzyLpWyS0RNb-0): ```/admissions```
+
+[Главная страница заявок с архивными записями](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=203-280&t=DwmryzyLpWyS0RNb-0): ```/admissions/archive```
+
+[Страница просмотра заявки](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=207-10&t=DwmryzyLpWyS0RNb-0): ```/admissions/view/{:admission_id}```
+
+[Страница создания/редактирования заявки](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=206-7&t=DwmryzyLpWyS0RNb-0): ```/admissions/{:admission_id}```
+
+[Страница расширенного поиска](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=207-75&t=DwmryzyLpWyS0RNb-0):```/admissions/search```
+
+[Страница с формой для создания/редактирования записи в заявке](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=353-1142&t=DwmryzyLpWyS0RNb-0): ```/admissions/{:admission_id}/entries```
+
+[Страница с историей изменений](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=476-6924&t=DwmryzyLpWyS0RNb-0): ```/admissions/history/{:admission_id}```
