@@ -1010,9 +1010,6 @@ components:
         last_name:
           type: string
           example: 'Петрушка'
-        position:
-          type: string
-          example: 'Должность1'
         username:
           type: string
           example: 'vanyaPopov'
@@ -1035,9 +1032,6 @@ components:
         last_name:
           type: string
           example: 'Петрушка'
-        position:
-          type: string
-          example: 'Должность1'
         username:
           type: string
           example: 'vanyaPopov'
@@ -1059,9 +1053,6 @@ components:
         last_name:
           type: string
           example: 'Петрушка'
-        position:
-          type: string
-          example: 'Должность1'
         username:
           type: string
           example: 'vanyaPopov'
@@ -1090,9 +1081,6 @@ components:
         last_name:
           type: string
           example: 'Петрушка'
-        position:
-          type: string
-          example: 'Должность1'
         username:
           type: string
           example: 'vanyaPopov'
