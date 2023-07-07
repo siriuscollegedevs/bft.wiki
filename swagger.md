@@ -3,7 +3,7 @@ openapi: 3.0.3
 info:
   title: BFT
   version: 1.0.11
-  description: "Все запросы отправляются с хэдером `Authorization: Bearer 'access token'`"
+  description: "Все запросы отправляются с хэдером `Authorization: Bearer access_token`"
 tags:
   - name: Объекты
     description: Действия с объектами
@@ -23,6 +23,29 @@ paths:
       tags:
         - Объекты
       summary: Получение всех объектов
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  properties:
+                    id:
+                      type: string
+                      format: uuid
+                    name:
+                      type: string
+                      example: 'ГМЦ'
+        '401':
+          description: Unauthorized
+  
+  /objects/archive:
+    get:
+      tags:
+        - Объекты
+      summary: Получение архива всех объектов
       responses:
         '200':
           description: successful operation
@@ -170,6 +193,23 @@ paths:
       tags:
         - Аккаунты
       summary: Получение всех аккаунтов
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Account'
+        '401':
+          description: Unauthorized
+  
+  /accounts/archive:
+    get:
+      tags:
+        - Аккаунты
+      summary: Получение архива всех аккаунтов
       responses:
         '200':
           description: successful operation
@@ -423,13 +463,67 @@ paths:
           description: Bad request
         '401':
           description: Unauthorized
-
+          
+  /account_to_objects/history/{AccountId}:
+    get:
+      tags:
+       - Объекты и аккаунты
+      summary: История закрепления сотрудника за объектами
+      parameters:
+        - name: AccountId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/account_to_objects'
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
 
   /requests:
     get:
       tags:
         - Заявки
       summary: Просмотр заявок
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  properties:
+                    id:
+                      type: string
+                      format: uuid
+                    timestemp:
+                      type: string
+                      format: datetime
+                      example: '2019-09-08 09:12:12.473393'
+                    code:
+                      type: string
+                      example: '123asd'
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+  
+  /requests/archive:
+    get:
+      tags:
+        - Заявки
+      summary: Просмотр архива заявок
       responses:
         '200':
           description: successful operation
@@ -469,6 +563,39 @@ paths:
                     id:
                       type: string
                       format: uuid
+                    timestemp:
+                      type: string
+                      format: datetime
+                      example: '2019-09-08 09:12:12.473393'
+                    code:
+                      type: string
+                      example: '123asd'
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+  
+  /request/history/{RequestId}:
+    get:
+      tags:
+        - Заявки
+      summary: Просмотр истории конкретной заявки
+      parameters:
+        - name: RequestId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Поля не соответствующего типа заявки должны быть равны пустой строке. В случае разового пропуска поле to_date равно пустой строке. ` Работает также в роли архива записей в заявке. Отображаются только удаленные, аннулированные, погашенные или истекшие записи заявки`.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Record'
         '400':
           description: Bad request
         '401':
@@ -564,6 +691,32 @@ paths:
       responses:
         '200':
           description: successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+          
+  /record/history/{RecordId}:
+    get:
+      tags:
+        - Записи
+      summary: Просмотр истории конкретной записи
+      parameters:
+        - name: RecordId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Поля не соответствующего типа заявки должны быть равны пустой строке. В случае разового пропуска поле to_date равно пустой строке.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Record'
         '400':
           description: Bad request
         '401':
@@ -1073,6 +1226,9 @@ components:
     account_to_objects:
       type: object
       properties:
+        id:
+          type: string
+          format: uuid
         role:
           type: string
           example: 'Администратор'
@@ -1105,7 +1261,7 @@ components:
           example: '2019-09-08 09:12:12.473393'
         status:
           type: string
-          example: 'Аннулирована'
+          example: 'Создана'
         car_number:
           type: string
           example: 'У569ТО'
@@ -1196,6 +1352,4 @@ components:
         note:
           type: string
           example: 'SomeNote'
-
-
 ```
