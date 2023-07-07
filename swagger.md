@@ -216,6 +216,10 @@ paths:
       responses:
         '200':
           description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Account'
         '400':
           description: Bad request
         '401':
