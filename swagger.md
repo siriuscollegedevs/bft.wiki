@@ -311,12 +311,12 @@ paths:
                 first_name:
                   type: string
                   example: 'Иван'
+                surname:
+                  type: string
+                  example: 'Иванович'
                 last_name:
                   type: string
                   example: 'Петрушка'
-                surname_name:
-                  type: string
-                  example: 'Иванович'
                 username:
                   type: string
                   example: 'vanyaPopov'
