@@ -259,7 +259,23 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Account'
+                type: object
+                properties:
+                  role:
+                    type: string
+                    example: 'administrator'
+                  first_name:
+                    type: string
+                    example: 'Иван'
+                  surname:
+                    type: string
+                    example: 'Иванов'
+                  last_name:
+                    type: string
+                    example: 'Петрушка'
+                  username:
+                    type: string
+                    example: 'vanyaPopov'
         '400':
           description: Bad request
         '401':
@@ -339,7 +355,7 @@ paths:
         - Аккаунты
       summary: Расширенный поиск по аккаунтам
       requestBody:
-        description: При не использовании фильтров значения полей равны пустой строке. Диапазон поля role:'Администратор', 'Руководитель', 'Сотрудник СБ', 'Сотрудник охраны'.
+        description: При не использовании фильтров значения полей равны пустой строке. Диапазон поля role:'administrator', 'manager', 'specialist', 'security_officer'.
         content:
           application/json:
             schema:
@@ -347,7 +363,7 @@ paths:
               properties:
                 role:
                   type: string
-                  example: 'Администратор'
+                  example: 'administrator'
                 first_name:
                   type: string
                   example: 'Иван'
@@ -393,11 +409,10 @@ paths:
           application/json:
             schema:
               type: object
-              
               properties:
                 status:
                   type: string
-                  example: 'Администратор'
+                  example: 'administrator'
                 current_password:
                   type: string
                   example: '1298dhb'
@@ -484,7 +499,37 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/account_to_objects'
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                      format: uuid
+                    action:
+                      type: string
+                      example: "changed"
+                    role:
+                      type: string
+                      example: 'administrator'
+                    first_name:
+                      type: string
+                      example: 'Иван'
+                    surname:
+                      type: string
+                      example: 'Иванов'
+                    last_name:
+                      type: string
+                      example: 'Петрушка'
+                    username:
+                      type: string
+                      example: 'vanyaPopov'
+                    modified_by:
+                      type: string
+                      example: "username1"
+                    objects:
+                      type: array
+                      items:
+                        type: string
+                        example: 'ГМЦ'
         '400':
           description: Bad request
         '401':
@@ -575,11 +620,59 @@ paths:
         '401':
           description: Unauthorized
   
-  /request/history/{RequestId}:
-    get:
+  /request/change_status/{RequestId}:
+    put:
       tags:
         - Заявки
-      summary: Просмотр истории конкретной заявки
+      summary: Изменение статуса заявки (погашение,аннулирование)
+      parameters:
+        - name: RequestId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        description: Поле `reason` обязательно при `status = canceled`
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  example: "canceled"
+                reason:
+                  type: string
+                  example: "some reason"
+                
+      responses:
+        '200':
+          description: Поле `reason` обязательно при `status = canceled`
+          content:
+            application/json:
+              schema:
+                properties:
+                    id:
+                      type: string
+                      format: uuid
+                    timestemp:
+                      type: string
+                      format: datetime
+                      example: '2019-09-08 09:12:12.473393'
+                    code:
+                      type: string
+                      example: '123asd'
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+  
+  /records/archive/{RequestId}:
+    get:
+      tags:
+        - Записи
+      summary: Просмотр архива записей конкретной заявки
       parameters:
         - name: RequestId
           in: path
@@ -589,7 +682,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: Поля не соответствующего типа заявки должны быть равны пустой строке. В случае разового пропуска поле to_date равно пустой строке. ` Работает также в роли архива записей в заявке. Отображаются только удаленные, аннулированные, погашенные или истекшие записи заявки`.
+          description: Поля не соответствующего типа записи должны быть равны пустой строке. В случае разового пропуска поле to_date равно пустой строке. ` Работает также в роли истории заявки. Отображаются только удаленные, аннулированные, погашенные или истекшие записи заявки`.
           content:
             application/json:
               schema:
@@ -658,7 +751,7 @@ paths:
             type: string
             format: uuid
       requestBody:
-        description: диапазон поля status - "Аннулирована", "Погашена", "Активна"
+        description: Диапазон поля status - "canceled", "closed", "active". Поле `reason` обязательно при `status = "canceled"`.
         content:
           application/json:
             schema:
@@ -666,7 +759,10 @@ paths:
               properties:
                 status:
                   type: string
-                  example: 'Аннулирована'
+                  example: 'canceled'
+                reason:
+                  type: string
+                  example: "some reason"
       responses:
         '200':
           description: successful operation
@@ -716,7 +812,53 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: '#/components/schemas/Record'
+                  type: object
+                  properties:
+                    timestemp:
+                      type: string
+                      format: datetime
+                      example: '2019-09-08 09:12:12.473393'
+                    action:
+                      type: string
+                      example: 'modified'
+                    car_number:
+                      type: string
+                      example: 'У569ТО'
+                    car_brand:
+                      type: string
+                      example: 'someCarBrand'
+                    car_model:
+                      type: string
+                      example: 'someCarModel'
+                    modified_by:
+                      type: string
+                      example: 'username1'
+                    object:
+                      type: string
+                      example: 'ГМЦ'
+                    type:
+                      type: string
+                      example: 'for_once'
+                    first_name:
+                      type: string
+                      example: 'Иван'
+                    surname:
+                      type: string
+                      example: 'Иванов'
+                    last_name:
+                      type: string
+                      example: 'Петрушка'
+                    from_date:
+                      type: string
+                      format: datetime
+                      example: '2023-09-08 09:12:12.473393'
+                    to_date:
+                      type: string
+                      format: datetime
+                      example: '2023-09-08 09:12:12.473393'
+                    note:
+                      type: string
+                      example: 'SomeNote'
         '400':
           description: Bad request
         '401':
@@ -740,40 +882,7 @@ paths:
         content:
           application/json:
             schema:
-              properties:
-                timestemp:
-                  type: string
-                  format: datetime
-                  example: '2019-09-08 09:12:12.473393'
-                status:
-                  type: string
-                  example: 'Аннулирована'
-                modified_by:
-                  type: string
-                  example: 'username1'
-                first_name:
-                  type: string
-                  example: 'Иван'
-                surname:
-                  type: string
-                  example: 'Иванов'
-                last_name:
-                  type: string
-                  example: 'Петрушка'
-                type:
-                  type: string
-                  example: 'разовый'
-                from_date:
-                  type: string
-                  format: datetime
-                  example: '2023-09-08 00:00:00.0'
-                to_date:
-                  type: string
-                  format: datetime
-                  example: '2023-10-08 00:00:00.0'
-                note:
-                  type: string
-                  example: 'SomeNote'
+              $ref: '#/components/schemas/RecordVehicle'
       responses:
         '200':
           description: successful operation
@@ -824,40 +933,7 @@ paths:
         content:
           application/json:
             schema:
-              properties:
-                timestemp:
-                  type: string
-                  format: datetime
-                  example: '2019-09-08 09:12:12.473393'
-                status:
-                  type: string
-                  example: 'Аннулирована'
-                modified_by:
-                  type: string
-                  example: 'username1'
-                car_number:
-                  type: string
-                  example: 'А001АА123'
-                car_brand:
-                  type: string
-                  example: 'Mercedes-Benz'
-                car_model:
-                  type: string
-                  example: 'e63'
-                type:
-                  type: string
-                  example: 'разовый'
-                from_date:
-                  type: string
-                  format: datetime
-                  example: '2023-09-08 00:00:00.0'
-                to_date:
-                  type: string
-                  format: datetime
-                  example: '2023-10-08 00:00:00.0'
-                note:
-                  type: string
-                  example: 'SomeNote'
+              $ref: '#/components/schemas/RecordVehicle'
       responses:
         '200':
           description: successful operation
@@ -897,7 +973,7 @@ paths:
         - Заявки
       summary: Расширенный поиск по заявкам
       requestBody:
-        description: При не использовании фильтров значения полей равны пустой строке. Диапазон поля type:'Разовый', 'Веменный'. При значении "Разовый" поле to_date являетьс пустой стракой.
+        description: При не использовании фильтров значения полей равны пустой строке. Диапазон поля type:'for_once', 'for_long_time'. При значении "for_once" поле to_date являетьс пустой стракой.
         content:
             application/json:
               schema:
@@ -917,7 +993,7 @@ paths:
                     example: 'ГМЦ'
                   type:
                     type: string
-                    example: 'Разовый'
+                    example: 'for_once'
                   first_name:
                     type: string
                     example: 'Иван'
@@ -962,7 +1038,7 @@ paths:
                         example: '2019-09-08 09:12:12.473393'
                       status:
                         type: string
-                        example: 'Аннулирована'
+                        example: 'canceled'
                       car_number:
                         type: string
                         example: 'У569ТО'
@@ -980,7 +1056,7 @@ paths:
                         example: 'ГМЦ'
                       type:
                         type: string
-                        example: 'разовый'
+                        example: 'for_once'
                       first_name:
                         type: string
                         example: 'Иван'
@@ -1127,7 +1203,7 @@ components:
           example: '2019-09-08 09:12:12.473393'
         action:
           type: string
-          example: 'Изменен'
+          example: 'changed'
         modified_by:
           type: string
           example: 'username1'
@@ -1139,7 +1215,7 @@ components:
           format: uuid
         role:
           type: string
-          example: 'Администратор'
+          example: 'administrator'
         first_name:
           type: string
           example: 'Иван'
@@ -1157,7 +1233,7 @@ components:
       properties:
         role:
           type: string
-          example: 'Администратор'
+          example: 'administrator'
         first_name:
           type: string
           example: 'Иван'
@@ -1179,7 +1255,7 @@ components:
       properties:
         role:
           type: string
-          example: 'Администратор'
+          example: 'administrator'
         first_name:
           type: string
           example: 'Иван'
@@ -1200,7 +1276,7 @@ components:
       properties:
         role:
           type: string
-          example: 'Администратор'
+          example: 'administrator'
         first_name:
           type: string
           example: 'Иван'
@@ -1219,7 +1295,7 @@ components:
           example: '2019-09-08 09:12:12.473393'
         action:
           type: string
-          example: 'Изменен'
+          example: 'changed'
         modified_by:
           type: string
           example: 'username1'
@@ -1231,7 +1307,7 @@ components:
           format: uuid
         role:
           type: string
-          example: 'Администратор'
+          example: 'administrator'
         first_name:
           type: string
           example: 'Иван'
@@ -1259,9 +1335,6 @@ components:
           type: string
           format: datetime
           example: '2019-09-08 09:12:12.473393'
-        status:
-          type: string
-          example: 'Создана'
         car_number:
           type: string
           example: 'У569ТО'
@@ -1279,7 +1352,7 @@ components:
           example: 'ГМЦ'
         type:
           type: string
-          example: 'разовый'
+          example: 'for_once'
         first_name:
           type: string
           example: 'Иван'
@@ -1305,7 +1378,7 @@ components:
       properties:
         type:
           type: string
-          example: 'разовый'
+          example: 'for_once'
         first_name:
           type: string
           example: 'Иван'
@@ -1331,7 +1404,7 @@ components:
       properties:
         type:
           type: string
-          example: 'разовый'
+          example: 'for_once'
         car_number:
           type: string
           example: 'У569ТО'
