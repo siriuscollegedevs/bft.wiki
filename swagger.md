@@ -18,7 +18,7 @@ tags:
 
 
 paths:
-  /objects:
+  /objects/:
     get:
       tags:
         - Объекты
@@ -41,7 +41,7 @@ paths:
         '401':
           description: Unauthorized
   
-  /objects/archive:
+  /objects/archive/:
     get:
       tags:
         - Объекты
@@ -64,7 +64,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /object:
+  /object/:
     post:
       tags:
         - Объекты
@@ -188,7 +188,7 @@ paths:
           description: Unauthorized
 
 
-  /accounts:
+  /accounts/:
     get:
       tags:
         - Аккаунты
@@ -205,7 +205,7 @@ paths:
         '401':
           description: Unauthorized
   
-  /accounts/archive:
+  /accounts/archive/:
     get:
       tags:
         - Аккаунты
@@ -222,7 +222,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /account:
+  /account/:
     post:
       tags:
         - Аккаунты
@@ -349,7 +349,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /account/expand_search:
+  /account/expand_search/:
     post:
       tags:
         - Аккаунты
@@ -429,7 +429,7 @@ paths:
           description: Unauthorized
 
 
-  /object/accounts:
+  /object/accounts/:
     post:
       tags:
         - Объекты и аккаунты
@@ -460,7 +460,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /account_to_objects:
+  /account_to_objects/:
     get:
       tags:
         - Объекты и аккаунты
@@ -535,7 +535,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /requests:
+  /request/requests/:
     get:
       tags:
         - Заявки
@@ -564,7 +564,7 @@ paths:
         '401':
           description: Unauthorized
   
-  /requests/archive:
+  /request/requests/archive/:
     get:
       tags:
         - Заявки
@@ -593,7 +593,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /request:
+  /request/request/:
     post:
       tags:
         - Заявки
@@ -620,7 +620,7 @@ paths:
         '401':
           description: Unauthorized
   
-  /request/change_status/{RequestId}:
+  /request/request/change_status/{RequestId}:
     put:
       tags:
         - Заявки
@@ -628,6 +628,7 @@ paths:
       parameters:
         - name: RequestId
           in: path
+          description: id заявки
           required: true
           schema:
             type: string
@@ -668,7 +669,7 @@ paths:
         '401':
           description: Unauthorized
   
-  /records/archive/{RequestId}:
+  /request/records/archive/{RequestId}:
     get:
       tags:
         - Записи
@@ -676,6 +677,7 @@ paths:
       parameters:
         - name: RequestId
           in: path
+          description: id заявки
           required: true
           schema:
             type: string
@@ -694,7 +696,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /request/{RequestId}:
+  /request/request/{RequestId}:
     get:
       tags:
         - Заявки
@@ -702,6 +704,7 @@ paths:
       parameters:
         - name: RequestId
           in: path
+          description: id заявки
           required: true
           schema:
             type: string
@@ -738,7 +741,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /record/change_status/{RecordId}:
+  /request/record/change_status/{RecordId}:
     put:
       tags:
         - Записи
@@ -746,6 +749,7 @@ paths:
       parameters:
         - name: RecordId
           in: path
+          description: id записи
           required: true
           schema:
             type: string
@@ -771,7 +775,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /record/{RecordId}:
+  /request/record/{RecordId}:
     delete:
       tags:
         - Записи
@@ -779,7 +783,7 @@ paths:
       parameters:
         - name: RecordId
           in: path
-          description: id заявки
+          description: id записи
           required: true
           schema:
             type: string
@@ -792,7 +796,7 @@ paths:
         '401':
           description: Unauthorized
           
-  /record/history/{RecordId}:
+  /request/record/history/{RecordId}:
     get:
       tags:
         - Записи
@@ -800,6 +804,7 @@ paths:
       parameters:
         - name: RecordId
           in: path
+          description: id записи
           required: true
           schema:
             type: string
@@ -864,7 +869,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /record/human/{RecordId}:
+  /request/record/human/{RecordId}:
     put:
       tags:
         - Записи
@@ -873,7 +878,7 @@ paths:
         - name: RecordId
           in: path
           required: true
-          description: id заявки
+          description: id записи
           schema:
             type: string
             format: uuid
@@ -890,12 +895,13 @@ paths:
           description: Bad request
         '401':
           description: Unauthorized
+  /request/record/human/{RequestId}:
     post:
       tags:
         - Записи
       summary: Добавление записи на человека в существующую заявку
       parameters:
-        - name: RecordId
+        - name: RequestId
           in: path
           description: id заявки
           required: true
@@ -915,7 +921,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /record/car/{RecordId}:
+  /request/record/car/{RecordId}:
     put:
       tags:
         - Записи
@@ -924,7 +930,7 @@ paths:
         - name: RecordId
           in: path
           required: true
-          description: id заявки
+          description: id записи
           schema:
             type: string
             format: uuid
@@ -941,12 +947,13 @@ paths:
           description: Bad request
         '401':
           description: Unauthorized
+  /request/record/car/{RequestId}:
     post:
       tags:
         - Записи
       summary: Добавление записи на машину в существующую заявку
       parameters:
-        - name: RecordId
+        - name: RequestId
           in: path
           description: id заявки
           required: true
@@ -967,7 +974,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /request/expand_search:
+  /request/request/expand_search:
     post:
       tags:
         - Заявки
@@ -1083,7 +1090,7 @@ paths:
           description: Unauthorized
 
 
-  /login:
+  /auth/login/:
     post:
       tags:
         - Аутентификация
@@ -1109,13 +1116,10 @@ paths:
               schema:
                 type: object
                 properties:
-                  userId:
+                  account_id:
                     type: string
                     format: uuid
                   access:
-                    type: string
-                    example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
-                  refresh:
                     type: string
                     example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
                   access_exp:
@@ -1128,7 +1132,7 @@ paths:
         '400':
           description: невалидные данные
 
-  /logout/blacklist:
+  /auth/logout/:
     post:
       tags:
         - Аутентификация
@@ -1149,7 +1153,7 @@ paths:
         '400':
           description: невалидные данные
 
-  /refresh:
+  /auth/refresh/:
     post:
       tags:
         - Аутентификация
