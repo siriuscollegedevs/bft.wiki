@@ -535,11 +535,23 @@ paths:
         '401':
           description: Unauthorized
 
-  /request/requests/:
-    get:
+  /request/all/:
+    post:
       tags:
         - Заявки
-      summary: Просмотр заявок
+      summary: Просмотр заявок по объектам
+      requestBody:
+        description: Список id объектов для просмотра их заявок. Если тип аккаунта сотрудник охраны, передается список из 1 id.
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
       responses:
         '200':
           description: successful operation
@@ -564,7 +576,7 @@ paths:
         '401':
           description: Unauthorized
   
-  /request/requests/archive/:
+  /request/archive/:
     get:
       tags:
         - Заявки
@@ -593,11 +605,21 @@ paths:
         '401':
           description: Unauthorized
 
-  /request/request/:
+  /request/:
     post:
       tags:
         - Заявки
       summary: Создание заявки
+      requestBody:
+        description: id объекта, для которого создается заявка
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
       responses:
         '200':
           description: successful operation
@@ -620,7 +642,7 @@ paths:
         '401':
           description: Unauthorized
   
-  /request/request/change_status/{RequestId}:
+  /request/change_status/{RequestId}:
     put:
       tags:
         - Заявки
@@ -696,7 +718,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /request/request/{RequestId}:
+  /request/{RequestId}:
     get:
       tags:
         - Заявки
@@ -974,7 +996,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /request/request/expand_search:
+  /request/expand_search:
     post:
       tags:
         - Заявки
@@ -1137,16 +1159,6 @@ paths:
       tags:
         - Аутентификация
       summary: Выход из аккаунта
-      requestBody:
-        description: refresh token для добавления в blacklist
-        content:
-          application/json:
-              schema:
-                type: object
-                properties:
-                  refresh_token:
-                    type: string
-                    example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
       responses:
         '200':
           description: усрешный выход
@@ -1158,16 +1170,6 @@ paths:
       tags:
         - Аутентификация
       summary: Обновление access токена
-      requestBody:
-        description: refresh токен для обновления access токена
-        content:
-          application/json:
-              schema:
-                type: object
-                properties:
-                  refresh:
-                    type: string
-                    example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
       responses:
         '200':
           description: получение access токена
