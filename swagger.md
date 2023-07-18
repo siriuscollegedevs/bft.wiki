@@ -605,7 +605,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /request:
+  /request/create:
     post:
       tags:
         - Заявки
