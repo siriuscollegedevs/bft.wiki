@@ -18,7 +18,7 @@ tags:
 
 
 paths:
-  /objects/:
+  /objects:
     get:
       tags:
         - Объекты
@@ -41,7 +41,7 @@ paths:
         '401':
           description: Unauthorized
   
-  /objects/archive/:
+  /objects/archive:
     get:
       tags:
         - Объекты
@@ -64,7 +64,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /object/:
+  /object:
     post:
       tags:
         - Объекты
@@ -188,7 +188,7 @@ paths:
           description: Unauthorized
 
 
-  /accounts/:
+  /accounts:
     get:
       tags:
         - Аккаунты
@@ -205,7 +205,7 @@ paths:
         '401':
           description: Unauthorized
   
-  /accounts/archive/:
+  /accounts/archive:
     get:
       tags:
         - Аккаунты
@@ -222,7 +222,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /account/:
+  /account:
     post:
       tags:
         - Аккаунты
@@ -349,7 +349,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /account/expand_search/:
+  /account/expand_search:
     post:
       tags:
         - Аккаунты
@@ -429,7 +429,7 @@ paths:
           description: Unauthorized
 
 
-  /object/accounts/:
+  /object/accounts:
     post:
       tags:
         - Объекты и аккаунты
@@ -460,7 +460,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /account_to_objects/:
+  /account_to_objects:
     get:
       tags:
         - Объекты и аккаунты
@@ -535,7 +535,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /request/all/:
+  /request/all:
     post:
       tags:
         - Заявки
@@ -564,7 +564,7 @@ paths:
                     id:
                       type: string
                       format: uuid
-                    timestemp:
+                    date_from:
                       type: string
                       format: datetime
                       example: '2019-09-08 09:12:12.473393'
@@ -576,7 +576,7 @@ paths:
         '401':
           description: Unauthorized
   
-  /request/archive/:
+  /request/archive:
     get:
       tags:
         - Заявки
@@ -593,7 +593,7 @@ paths:
                     id:
                       type: string
                       format: uuid
-                    timestemp:
+                    date_from:
                       type: string
                       format: datetime
                       example: '2019-09-08 09:12:12.473393'
@@ -605,7 +605,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /request/:
+  /request:
     post:
       tags:
         - Заявки
@@ -617,7 +617,7 @@ paths:
             schema:
               type: object
               properties:
-                id:
+                object_id:
                   type: string
                   format: uuid
       responses:
@@ -630,7 +630,7 @@ paths:
                     id:
                       type: string
                       format: uuid
-                    timestemp:
+                    date_from:
                       type: string
                       format: datetime
                       example: '2019-09-08 09:12:12.473393'
@@ -671,21 +671,7 @@ paths:
                 
       responses:
         '200':
-          description: Поле `reason` обязательно при `status = canceled`
-          content:
-            application/json:
-              schema:
-                properties:
-                    id:
-                      type: string
-                      format: uuid
-                    timestemp:
-                      type: string
-                      format: datetime
-                      example: '2019-09-08 09:12:12.473393'
-                    code:
-                      type: string
-                      example: '123asd'
+          description: success
         '400':
           description: Bad request
         '401':
@@ -706,7 +692,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: Поля не соответствующего типа записи должны быть равны пустой строке. В случае разового пропуска поле to_date равно пустой строке. ` Работает также в роли истории заявки. Отображаются только удаленные, аннулированные, погашенные или истекшие записи заявки`.
+          description: Поля не соответствующего типа записи равны `null`. В случае разового пропуска поле to_date равно пустой строке. `Работает также в роли истории заявки. Отображаются только удаленные, аннулированные, погашенные или истекшие записи заявки`.
           content:
             application/json:
               schema:
@@ -733,7 +719,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: Поля не соответствующего типа заявки должны быть равны пустой строке. В случае разового пропуска поле to_date равно пустой строке.
+          description: Поля не соответствующего типа заявки равны `null`. В случае разового пропуска поле to_date равно пустой строке.
           content:
             application/json:
               schema:
@@ -817,6 +803,67 @@ paths:
           description: Bad request
         '401':
           description: Unauthorized
+    put:
+      tags:
+        - Записи
+      summary: Изменение записи
+      parameters:
+        - name: RecordId
+          in: path
+          required: true
+          description: id записи
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        description: Поля не соответствующего типа записи должны быть равны `null`. В случае разового пропуска поле to_date равно пустой строке.
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                car_number:
+                  type: string
+                  example: 'У569ТО'
+                car_brand:
+                  type: string
+                  example: 'someCarBrand'
+                car_model:
+                  type: string
+                  example: 'someCarModel'
+                object:
+                  type: string
+                  example: 'ГМЦ'
+                type:
+                  type: string
+                  example: 'for_once'
+                first_name:
+                  type: string
+                  example: 'Иван'
+                surname:
+                  type: string
+                  example: 'Иванов'
+                last_name:
+                  type: string
+                  example: 'Петрушка'
+                from_date:
+                  type: string
+                  format: datetime
+                  example: '2023-09-08 09:12:12.473393'
+                to_date:
+                  type: string
+                  format: datetime
+                  example: '2023-09-08 09:12:12.473393'
+                note:
+                  type: string
+                  example: 'SomeNote'
+      responses:
+        '200':
+          description: successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
           
   /request/record/history/{RecordId}:
     get:
@@ -833,7 +880,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: Поля не соответствующего типа заявки должны быть равны пустой строке. В случае разового пропуска поле to_date равно пустой строке.
+          description: Поля не соответствующего типа заявки должны быть равны `null`. В случае разового пропуска поле to_date равно пустой строке.
           content:
             application/json:
               schema:
@@ -891,32 +938,6 @@ paths:
         '401':
           description: Unauthorized
 
-  /request/record/human/{RecordId}:
-    put:
-      tags:
-        - Записи
-      summary: Изменение записи типа "Человек"
-      parameters:
-        - name: RecordId
-          in: path
-          required: true
-          description: id записи
-          schema:
-            type: string
-            format: uuid
-      requestBody:
-        description: Поля timestemp и modified_by являются обязательными, все остальные в случае не изменения должны быть равны пустой строке. В случае разового пропуска поле to_date равно пустой строке.
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/RecordVehicle'
-      responses:
-        '200':
-          description: successful operation
-        '400':
-          description: Bad request
-        '401':
-          description: Unauthorized
   /request/record/human/{RequestId}:
     post:
       tags:
@@ -943,32 +964,6 @@ paths:
         '401':
           description: Unauthorized
 
-  /request/record/car/{RecordId}:
-    put:
-      tags:
-        - Записи
-      summary: Изменение записи типа "Автомобиль"
-      parameters:
-        - name: RecordId
-          in: path
-          required: true
-          description: id записи
-          schema:
-            type: string
-            format: uuid
-      requestBody:
-        description: Поля timestemp и modified_by являются обязательными, все остальные в случае не изменения должны быть равны пустой строке. В случае разового пропуска поле to_date равно пустой строке.
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/RecordVehicle'
-      responses:
-        '200':
-          description: successful operation
-        '400':
-          description: Bad request
-        '401':
-          description: Unauthorized
   /request/record/car/{RequestId}:
     post:
       tags:
@@ -1061,13 +1056,6 @@ paths:
                       id:
                         type: string
                         format: uuid
-                      timestemp:
-                        type: string
-                        format: datetime
-                        example: '2019-09-08 09:12:12.473393'
-                      status:
-                        type: string
-                        example: 'canceled'
                       car_number:
                         type: string
                         example: 'У569ТО'
@@ -1077,9 +1065,6 @@ paths:
                       car_model:
                         type: string
                         example: 'someCarModel'
-                      modified_by:
-                        type: string
-                        example: 'username1'
                       object:
                         type: string
                         example: 'ГМЦ'
@@ -1112,7 +1097,7 @@ paths:
           description: Unauthorized
 
 
-  /auth/login/:
+  /auth/login:
     post:
       tags:
         - Аутентификация
@@ -1154,7 +1139,7 @@ paths:
         '400':
           description: невалидные данные
 
-  /auth/logout/:
+  /auth/logout:
     post:
       tags:
         - Аутентификация
@@ -1165,7 +1150,7 @@ paths:
         '400':
           description: невалидные данные
 
-  /auth/refresh/:
+  /auth/refresh:
     post:
       tags:
         - Аутентификация
@@ -1337,10 +1322,6 @@ components:
         id:
           type: string
           format: uuid
-        timestemp:
-          type: string
-          format: datetime
-          example: '2019-09-08 09:12:12.473393'
         car_number:
           type: string
           example: 'У569ТО'
@@ -1350,9 +1331,6 @@ components:
         car_model:
           type: string
           example: 'someCarModel'
-        modified_by:
-          type: string
-          example: 'username1'
         object:
           type: string
           example: 'ГМЦ'
