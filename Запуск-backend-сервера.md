@@ -39,20 +39,8 @@ python manage.py runserver
 ---
 
 ## Данные учёток
-### Администратор
-username: `user3`
 
-password: `user3`
-### Руководитель
-username: `unique`
-
-password: `unique`
-### Специалист СБ
-username: `creator`
-
-password: `creator`
-### Сотрудник охраны
-username: `deletor`
-
-password: `deletor`
-
+|               | Администратор  | Руководитель | Специалист СБ | Сотрудник охраны |
+|:------------- |:--------------:| ------------:| -------------:| ----------------:|
+| username      | `user3`        | `unique`     | `creator`     | `deletor`        |
+| password      | `user3`        | `unique`     | `creator`     | `deletor`        |
