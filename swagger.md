@@ -478,6 +478,101 @@ paths:
           description: Bad request
         '401':
           description: Unauthorized
+    post:
+      tags:
+        - Объекты и аккаунты
+      summary: Закрепление сотрудника за объектами
+      requestBody:
+        description: object_ids - список id объектов для закрепления. Если тип аккаунта - сотрудник охраны, отправляется список из одного id
+        content:
+          application/json:
+            schema:
+              properties:
+                first_name:
+                  type: string
+                  example: 'Иван'
+                last_name:
+                  type: string
+                  example: 'Иванов'
+                surname:
+                  type: string
+                  example: 'Иванович'
+                object_ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+        required: true
+      responses:
+        '200':
+          description: successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+  /account_to_objects/{AccountId}:
+    get:
+      tags:
+        - Объекты и аккаунты
+      summary: Получение объектов, закрепленных за аккаунтом
+      parameters:
+        - name: AccountId
+          description: id аккаунта
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  properties:
+                    id:
+                      type: string
+                      format: uuid
+                    name:
+                      type: string
+                      example: 'ГМЦ'
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+    put:
+      tags:
+        - Объекты и аккаунты
+      summary: Изменение закрепления сотрудника за объектами
+      parameters:
+        - name: AccountId
+          description: id аккаунта, закрепление которого меняется
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        description: object_ids - список id объектов для закрепления. Если тип аккаунта - сотрудник охраны, отправляется список из одного id
+        content:
+          application/json:
+            schema:
+              properties:
+                object_ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+        required: true
+      responses:
+        '200':
+          description: successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
           
   /account_to_objects/history/{AccountId}:
     get:
@@ -1244,9 +1339,6 @@ components:
     Account_put:
       type: object
       properties:
-        role:
-          type: string
-          example: 'administrator'
         first_name:
           type: string
           example: 'Иван'
@@ -1256,9 +1348,6 @@ components:
         last_name:
           type: string
           example: 'Петрушка'
-        username:
-          type: string
-          example: 'vanyaPopov'
         password:
           type: string
           example: '123sdf'
