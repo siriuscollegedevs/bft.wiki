@@ -31,6 +31,10 @@ cd sirius
 ```bash
 python manage.py migrate
 ```
+Если миграции не работают, по какой-то причине, можно воспользоваться следующей командой для полного ресета базы:
+```bash
+python manage.py reset_db -c
+```
 8. Запускаем сервер:
 ```bash
 python manage.py runserver
