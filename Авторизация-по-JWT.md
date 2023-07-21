@@ -22,6 +22,7 @@
 
 ## Refresh токена
 * Отправляется **POST** запрос на **/auth/refresh** с хэдером **Authorization**.
+
 _В Headers:_
 ```
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNjg5OTQzNzc1LCJpYXQiOjE2ODk5NDM0NzUsImp0aSI6ImYxNDIyZmM5OGEzMzRkMzc5MzljNDk0ZWVmNmRiYWQ4IiwidXNlcl9pZCI6MzN9.X5CZfBaNv8gCRMH343djM8vxD1GpOJBfd7Qtg8cKmos
@@ -38,6 +39,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
 ## Logout пользователя
 * Отправляется **POST** запрос на **/auth/logout** с хэдерами **Authorization** и **X-CSRFToken**.
 > X-CSRFToken находится в cookies под именем **csrftoken**.
+
 _В Headers:_
 ```
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNjg5OTQzNzc1LCJpYXQiOjE2ODk5NDM0NzUsImp0aSI6ImYxNDIyZmM5OGEzMzRkMzc5MzljNDk0ZWVmNmRiYWQ4IiwidXNlcl9pZCI6MzN9.X5CZfBaNv8gCRMH343djM8vxD1GpOJBfd7Qtg8cKmos
@@ -50,6 +52,7 @@ X-CSRFToken: OWyy53xJXXgPN02Lo18gVsdleB7tUwmd
 # Получение данных через API
 ## GET запросы
 * Все GET запросы отправляются с хэдером **Authorization**.
+
 _В Headers:_
 ```
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNjg5OTQzNzc1LCJpYXQiOjE2ODk5NDM0NzUsImp0aSI6ImYxNDIyZmM5OGEzMzRkMzc5MzljNDk0ZWVmNmRiYWQ4IiwidXNlcl9pZCI6MzN9.X5CZfBaNv8gCRMH343djM8vxD1GpOJBfd7Qtg8cKmos
@@ -59,6 +62,7 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
 
 ## POST, PUT, DELETE запросы
 * Данные запросы отправляются с хэдерами **Authorization** и **X-CSRFToken**.
+
 _В Headers:_
 ```
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNjg5OTQzNzc1LCJpYXQiOjE2ODk5NDM0NzUsImp0aSI6ImYxNDIyZmM5OGEzMzRkMzc5MzljNDk0ZWVmNmRiYWQ4IiwidXNlcl9pZCI6MzN9.X5CZfBaNv8gCRMH343djM8vxD1GpOJBfd7Qtg8cKmos
