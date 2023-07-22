@@ -459,6 +459,37 @@ paths:
           description: Bad request
         '401':
           description: Unauthorized
+  
+  /object/accounts/archive:
+    post:
+      tags:
+        - Объекты и аккаунты
+      summary: Поиск сотрудников по переданному объекту (неактивные закрепления)
+      requestBody:
+        description: список объектов для поиска сотрудников
+        content:
+          application/json:
+            schema:
+              properties:
+                ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+        required: true
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Account'
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
 
   /account_to_objects:
     get:
@@ -506,6 +537,24 @@ paths:
       responses:
         '200':
           description: successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+  /account_to_objects/archive:
+    get:
+      tags:
+        - Объекты и аккаунты
+      summary: Архив сотрудников и закрепленных за ними объектов (неактивные закрепления)
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/account_to_objects'
         '400':
           description: Bad request
         '401':
@@ -569,62 +618,6 @@ paths:
       responses:
         '200':
           description: successful operation
-        '400':
-          description: Bad request
-        '401':
-          description: Unauthorized
-          
-  /account_to_objects/history/{AccountId}:
-    get:
-      tags:
-       - Объекты и аккаунты
-      summary: История закрепления сотрудника за объектами
-      parameters:
-        - name: AccountId
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
-      responses:
-        '200':
-          description: successful operation
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    id:
-                      type: string
-                      format: uuid
-                    action:
-                      type: string
-                      example: "changed"
-                    role:
-                      type: string
-                      example: 'administrator'
-                    first_name:
-                      type: string
-                      example: 'Иван'
-                    surname:
-                      type: string
-                      example: 'Иванов'
-                    last_name:
-                      type: string
-                      example: 'Петрушка'
-                    username:
-                      type: string
-                      example: 'vanyaPopov'
-                    modified_by:
-                      type: string
-                      example: "username1"
-                    objects:
-                      type: array
-                      items:
-                        type: string
-                        example: 'ГМЦ'
         '400':
           description: Bad request
         '401':
