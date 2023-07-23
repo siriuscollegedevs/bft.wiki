@@ -355,7 +355,49 @@ paths:
         - Аккаунты
       summary: Расширенный поиск по аккаунтам
       requestBody:
-        description: При не использовании фильтров значения полей равны пустой строке. Диапазон поля role:'administrator', 'manager', 'specialist', 'security_officer'.
+        description: При не использовании фильтров значения полей равны null. Диапазон поля role:'administrator', 'manager', 'specialist', 'security_officer'.
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                role:
+                  type: string
+                  example: 'administrator'
+                first_name:
+                  type: string
+                  example: 'Иван'
+                surname:
+                  type: string
+                  example: 'Иванович'
+                last_name:
+                  type: string
+                  example: 'Петрушка'
+                username:
+                  type: string
+                  example: 'vanyaPopov'
+        required: true
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Account'
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+          
+  /account/expand_search/archive:
+    post:
+      tags:
+        - Аккаунты
+      summary: Расширенный поиск по архиву аккаунтов (неактивные аккаунты)
+      requestBody:
+        description: При не использовании фильтров значения полей равны null. Диапазон поля role:'administrator', 'manager', 'specialist', 'security_officer'.
         content:
           application/json:
             schema:
@@ -498,7 +540,7 @@ paths:
       summary: Список сотрудников и закрепленных за ними объектов
       responses:
         '200':
-          description: successful operation
+          description: match_id - id закрепления аккаунта за конкретным объектом
           content:
             application/json:
               schema:
@@ -541,6 +583,28 @@ paths:
           description: Bad request
         '401':
           description: Unauthorized
+  
+  /account_to_objects/{MatchId}:
+    delete:
+      tags:
+        - Объекты и аккаунты
+      summary: Список сотрудников и закрепленных за ними объектов
+      parameters:
+        - name: MatchId
+          description: id закрепления аккаунта за конкретным объектом
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+  
   /account_to_objects/archive:
     get:
       tags:
@@ -1396,8 +1460,14 @@ components:
         objects:
           type: array
           items:
-            type: string
-            example: 'ГМЦ'
+            type: object
+            properties:
+              match_id:
+                type: string
+                format: uuid
+              name:
+                type: string
+                example: 'ГМЦ'
     Record:
       type: object
       properties:
