@@ -195,7 +195,7 @@ paths:
       summary: Получение всех аккаунтов
       responses:
         '200':
-          description: successful operation
+          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
           content:
             application/json:
               schema:
@@ -212,7 +212,7 @@ paths:
       summary: Получение архива всех аккаунтов
       responses:
         '200':
-          description: successful operation
+          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
           content:
             application/json:
               schema:
@@ -228,6 +228,7 @@ paths:
         - Аккаунты
       summary: Создание нового аккаунта
       requestBody:
+        description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
         content:
           application/json:
             schema:
@@ -255,7 +256,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: successful operation
+          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
           content:
             application/json:
               schema:
@@ -292,6 +293,7 @@ paths:
             type: string
             format: uuid
       requestBody:
+        description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
         content:
           application/json:
             schema:
@@ -337,7 +339,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: successful operation
+          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
           content:
             application/json:
               schema:
@@ -355,7 +357,7 @@ paths:
         - Аккаунты
       summary: Расширенный поиск по аккаунтам
       requestBody:
-        description: При не использовании фильтров значения полей равны null. Диапазон поля role:'administrator', 'manager', 'specialist', 'security_officer'.
+        description: При не использовании фильтров значения полей равны null. Диапазон поля role:'administrator', 'manager', 'specialist', 'security_officer'. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
         content:
           application/json:
             schema:
@@ -397,7 +399,7 @@ paths:
         - Аккаунты
       summary: Расширенный поиск по архиву аккаунтов (неактивные аккаунты)
       requestBody:
-        description: При не использовании фильтров значения полей равны null. Диапазон поля role:'administrator', 'manager', 'specialist', 'security_officer'.
+        description: При не использовании фильтров значения полей равны null. Диапазон поля role:'administrator', 'manager', 'specialist', 'security_officer'. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
         content:
           application/json:
             schema:
@@ -446,7 +448,7 @@ paths:
             type: string
             format: uuid
       requestBody:
-        description: Поле status может быть Администратор или пустая строка. При значении Администратор поле current_password должно быть пустой строкой.
+        description: Поле status может быть Администратор или пустая строка. При значении Администратор поле current_password должно быть пустой `null`.
         content:
           application/json:
             schema:
@@ -490,7 +492,7 @@ paths:
         required: true
       responses:
         '200':
-          description: successful operation
+          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
           content:
             application/json:
               schema:
@@ -521,7 +523,7 @@ paths:
         required: true
       responses:
         '200':
-          description: successful operation
+          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
           content:
             application/json:
               schema:
@@ -540,7 +542,7 @@ paths:
       summary: Список сотрудников и закрепленных за ними объектов
       responses:
         '200':
-          description: match_id - id закрепления аккаунта за конкретным объектом
+          description: match_id - id закрепления аккаунта за конкретным объектом. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
           content:
             application/json:
               schema:
@@ -556,7 +558,7 @@ paths:
         - Объекты и аккаунты
       summary: Закрепление сотрудника за объектами
       requestBody:
-        description: object_ids - список id объектов для закрепления. Если тип аккаунта - сотрудник охраны, отправляется список из одного id
+        description: object_ids - список id объектов для закрепления. Если тип аккаунта - сотрудник охраны, отправляется список из одного id. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
         content:
           application/json:
             schema:
@@ -577,18 +579,18 @@ paths:
                     format: uuid
         required: true
       responses:
-        '200':
-          description: successful operation
+        '201':
+          description: created
         '400':
           description: Bad request
         '401':
           description: Unauthorized
   
-  /account_to_objects/{MatchId}:
+  /object/accounts/{MatchId}:
     delete:
       tags:
         - Объекты и аккаунты
-      summary: Список сотрудников и закрепленных за ними объектов
+      summary: Удаление конкретного закрепления аккаунта за объектом
       parameters:
         - name: MatchId
           description: id закрепления аккаунта за конкретным объектом
@@ -598,8 +600,8 @@ paths:
             type: string
             format: uuid
       responses:
-        '200':
-          description: successful operation
+        '204':
+          description: No content
         '400':
           description: Bad request
         '401':
@@ -612,7 +614,7 @@ paths:
       summary: Архив сотрудников и закрепленных за ними объектов (неактивные закрепления)
       responses:
         '200':
-          description: successful operation
+          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
           content:
             application/json:
               schema:
@@ -682,6 +684,84 @@ paths:
       responses:
         '200':
           description: successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+  
+  /account_to_object/expand_search:
+    post:
+      tags:
+        - Объекты и аккаунты
+      summary: Расширенные поиск по справочнику закрепления
+      requestBody:
+        description: objects - список названий объектов. При неиспользовании какого-либо поля, в request посылается `null`. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+        content:
+          application/json:
+            schema:
+              properties:
+                first_name:
+                  type: string
+                  example: "Иван"
+                last_name:
+                  type: string
+                  example: "Иванов"
+                surname:
+                  type: string
+                  example: "Иванович"
+                objects:
+                  type: array
+                  items:
+                    type: string
+                    example: "ПНИ"
+      responses:
+        '200':
+          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/account_to_objects'
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+  
+  /account_to_object/expand_search/archive:
+    post:
+      tags:
+        - Объекты и аккаунты
+      summary: Расширенные поиск по архиву справочника закрепления
+      requestBody:
+        description: objects - список названий объектов. При неиспользовании какого-либо поля, в request посылается `null`. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+        content:
+          application/json:
+            schema:
+              properties:
+                first_name:
+                  type: string
+                  example: "Иван"
+                last_name:
+                  type: string
+                  example: "Иванов"
+                surname:
+                  type: string
+                  example: "Иванович"
+                objects:
+                  type: array
+                  items:
+                    type: string
+                    example: "ПНИ"
+      responses:
+        '200':
+          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/account_to_objects'
         '400':
           description: Bad request
         '401':
