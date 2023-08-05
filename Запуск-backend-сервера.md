@@ -37,7 +37,7 @@ python manage.py reset_db -c
 ```
 8. Запускаем сервер:
 ```bash
-python manage.py runserver
+python manage.py runsslserver
 ```
 
 ---
