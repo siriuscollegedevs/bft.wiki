@@ -56,7 +56,9 @@ _К каждой странице прикреплены ссылки на ст�
 
 [Страница просмотра заявки](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=207-10&t=DwmryzyLpWyS0RNb-0): ```/admissions/view/{:admission_id}```
 
-[Страница создания/редактирования заявки](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=206-7&t=DwmryzyLpWyS0RNb-0): ```/admissions/{:admission_id}```
+[Страница Редактирования заявки](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=206-7&t=DwmryzyLpWyS0RNb-0): ```/admissions/{:admission_id}```
+
+[Страница Создания заявки](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=206-7&t=DwmryzyLpWyS0RNb-0): ```/admissions/create```
 
 [Страница расширенного поиска](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=207-75&t=DwmryzyLpWyS0RNb-0):```/admissions/search```
 
