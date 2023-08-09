@@ -64,6 +64,8 @@ _К каждой странице прикреплены ссылки на ст�
 
 [Страница расширенного поиска](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=207-75&t=DwmryzyLpWyS0RNb-0):```/admissions/search```
 
-[Страница с формой для создания/редактирования записи в заявке](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=353-1142&t=DwmryzyLpWyS0RNb-0): ```/admissions/{:admission_id}/entries```
+[Страница с формой для создания записи в заявке](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=353-1142&t=DwmryzyLpWyS0RNb-0): ```/admissions/{:admission_id}/entries/create```
+
+[Страница с формой для редактирования записи в заявке](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=353-1142&t=DwmryzyLpWyS0RNb-0): ```/admissions/{:admission_id}/entries/edit```
 
 [Страница с историей изменений](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=476-6924&t=DwmryzyLpWyS0RNb-0): ```/admissions/history/{:admission_id}```
