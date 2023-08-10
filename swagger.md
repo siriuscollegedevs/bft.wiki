@@ -849,9 +849,14 @@ paths:
             schema:
               type: object
               properties:
-                object_id:
+                code:
                   type: string
-                  format: uuid
+                  example: '128'
+                object_ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
       responses:
         '200':
           description: successful operation
@@ -888,7 +893,7 @@ paths:
             type: string
             format: uuid
       requestBody:
-        description: Поле `reason` обязательно при `status = canceled`
+        description: Диапазон поля status - "canceled", "closed". Поле `reason` обязательно при `status = canceled`.
         content:
           application/json:
             schema:
@@ -995,7 +1000,7 @@ paths:
             type: string
             format: uuid
       requestBody:
-        description: Диапазон поля status - "canceled", "closed", "active". Поле `reason` обязательно при `status = "canceled"`.
+        description: Диапазон поля status - "canceled", "closed". Поле `reason` обязательно при `status = "canceled"`
         content:
           application/json:
             schema:
@@ -1364,9 +1369,6 @@ paths:
                   access_exp:
                     type: integer
                     example: 300
-                  refresh_exp:
-                    type: integer
-                    example: 86400
                   
         '400':
           description: невалидные данные
@@ -1376,6 +1378,7 @@ paths:
       tags:
         - Аутентификация
       summary: Выход из аккаунта
+      description: Запррос отправляется с хэдером X-CSRFToken и cookie csrftoken
       responses:
         '200':
           description: усрешный выход
@@ -1389,7 +1392,7 @@ paths:
       summary: Обновление access токена
       responses:
         '200':
-          description: получение access токена
+          description: В cookie передается refresh токен
           content:
             application/json:
               schema:
