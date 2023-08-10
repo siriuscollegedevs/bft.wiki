@@ -1249,9 +1249,11 @@ paths:
                   car_model:
                     type: string
                     example: 'someCarModel'
-                  object:
-                    type: string
-                    example: 'ГМЦ'
+                  objects:
+                    type: array
+                    items:
+                      type: string
+                      format: uuid
                   type:
                     type: string
                     example: 'for_once'
