@@ -1285,51 +1285,51 @@ paths:
               schema:
                 type: array
                 items:
-                  type: array
-                  items:
-                    type: object
-                    properties:
-                      request_id:
-                        type: string
-                        format: uuid
-                      id:
-                        type: string
-                        format: uuid
-                      car_number:
-                        type: string
-                        example: 'У569ТО'
-                      car_brand:
-                        type: string
-                        example: 'someCarBrand'
-                      car_model:
-                        type: string
-                        example: 'someCarModel'
-                      object:
+                  type: object
+                  properties:
+                    request_id:
+                      type: string
+                      format: uuid
+                    id:
+                      type: string
+                      format: uuid
+                    car_number:
+                      type: string
+                      example: 'У569ТО'
+                    car_brand:
+                      type: string
+                      example: 'someCarBrand'
+                    car_model:
+                      type: string
+                      example: 'someCarModel'
+                    objects:
+                      type: array
+                      items:
                         type: string
                         example: 'ГМЦ'
-                      type:
-                        type: string
-                        example: 'for_once'
-                      first_name:
-                        type: string
-                        example: 'Иван'
-                      surname:
-                        type: string
-                        example: 'Иванов'
-                      last_name:
-                        type: string
-                        example: 'Петрушка'
-                      from_date:
-                        type: string
-                        format: datetime
-                        example: '2023-09-08 09:12:12.473393'
-                      to_date:
-                        type: string
-                        format: datetime
-                        example: '2023-09-08 09:12:12.473393'
-                      note:
-                        type: string
-                        example: 'SomeNote'
+                    type:
+                      type: string
+                      example: 'for_once'
+                    first_name:
+                      type: string
+                      example: 'Иван'
+                    surname:
+                      type: string
+                      example: 'Иванов'
+                    last_name:
+                      type: string
+                      example: 'Петрушка'
+                    from_date:
+                      type: string
+                      format: datetime
+                      example: '2023-09-08 09:12:12.473393'
+                    to_date:
+                      type: string
+                      format: datetime
+                      example: '2023-09-08 09:12:12.473393'
+                    note:
+                      type: string
+                      example: 'SomeNote'
         '400':
           description: Bad request
         '401':
