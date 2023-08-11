@@ -293,11 +293,11 @@ paths:
             type: string
             format: uuid
       requestBody:
-        description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+        description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`. `Поля, которые не обновляются, отсылаются со старыми значениями.`
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Account_put'
+              $ref: '#/components/schemas/Account_post_put'
         required: true
       responses:
         '200':
@@ -1456,7 +1456,7 @@ components:
         username:
           type: string
           example: 'vanyaPopov'
-    Account_post:
+    Account_post_put:
       type: object
       properties:
         role:
@@ -1474,22 +1474,6 @@ components:
         username:
           type: string
           example: 'vanyaPopov'
-        password:
-          type: string
-          example: '123sdf'
-        
-    Account_put:
-      type: object
-      properties:
-        first_name:
-          type: string
-          example: 'Иван'
-        surname:
-          type: string
-          example: 'Иванов'
-        last_name:
-          type: string
-          example: 'Петрушка'
         password:
           type: string
           example: '123sdf'
