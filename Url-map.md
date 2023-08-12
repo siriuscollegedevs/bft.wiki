@@ -18,7 +18,9 @@ _К каждой странице прикреплены ссылки на ст�
 
 [Главная страница списка учетных записей с архивными записями](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=525-10798&t=GtcRhxnKLNoh0T6y-0): ```/accounts/archive```
 
-[Страница с формой создания/редактирования записи](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=365-2998&t=GtcRhxnKLNoh0T6y-0): ```/accounts/:id```
+[Страница с формой создания записи](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=365-2998&t=GtcRhxnKLNoh0T6y-0): ```/accounts/create```
+
+[Страница с формой редактирования записи](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=365-2998&t=GtcRhxnKLNoh0T6y-0): ```/accounts/:id```
 
 [Страница расширенного поиска](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=389-3848&t=GtcRhxnKLNoh0T6y-0):```/accounts/search```
 
@@ -30,7 +32,9 @@ _К каждой странице прикреплены ссылки на ст�
 
 [Главная страница списка объектов Фонда с архивными записями](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=525-12971&t=GtcRhxnKLNoh0T6y-0): ```/objects/archive```
 
-[Страница с формой создания/редактирования записи](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=365-3038&t=GtcRhxnKLNoh0T6y-0): ```/objects/:id```
+[Страница с формой создания записи](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=365-3038&t=GtcRhxnKLNoh0T6y-0): ```/objects/create```
+
+[Страница с формой редактирования записи](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=365-3038&t=GtcRhxnKLNoh0T6y-0): ```/objects/:id```
 
 [Страница расширенного поиска](https://www.figma.com/file/EJ1AKGMpsuqOtPBRFo8Shi/bft?type=design&node-id=389-3848&t=GtcRhxnKLNoh0T6y-0):```/objects/search```
 
