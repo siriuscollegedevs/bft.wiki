@@ -695,7 +695,7 @@ paths:
         - Объекты и аккаунты
       summary: Расширенные поиск по справочнику закрепления
       requestBody:
-        description: objects - список id объектов. При неиспользовании какого-либо поля, в request посылается `null`. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+        description: objects - список id объектов. При неиспользовании какого-либо поля, в request посылается `пустая строка`. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
         content:
           application/json:
             schema:
@@ -752,7 +752,7 @@ paths:
                   type: array
                   items:
                     type: string
-                    example: "ПНИ"
+                    format: uuid
       responses:
         '200':
           description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
