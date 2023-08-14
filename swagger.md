@@ -640,7 +640,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: successful operation
+          description: match_id - id закрепления аккаунта за конкретным объектом.
           content:
             application/json:
               schema:
@@ -653,6 +653,9 @@ paths:
                     name:
                       type: string
                       example: 'ГМЦ'
+                    match_id:
+                      type: string
+                      format: uuid
         '400':
           description: Bad request
         '401':
