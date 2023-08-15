@@ -357,7 +357,7 @@ paths:
         - Аккаунты
       summary: Расширенный поиск по аккаунтам
       requestBody:
-        description: При не использовании фильтров значения полей равны null. Диапазон поля role:'administrator', 'manager', 'specialist', 'security_officer'. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+        description: При не использовании фильтров значения полей равны `пустой строке`. Диапазон поля role:'administrator', 'manager', 'specialist', 'security_officer'. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `пустой строкой`.
         content:
           application/json:
             schema:
@@ -399,7 +399,7 @@ paths:
         - Аккаунты
       summary: Расширенный поиск по архиву аккаунтов (неактивные аккаунты)
       requestBody:
-        description: При не использовании фильтров значения полей равны null. Диапазон поля role:'administrator', 'manager', 'specialist', 'security_officer'. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+        description: При не использовании фильтров значения полей равны `пустой строке`. Диапазон поля role:'administrator', 'manager', 'specialist', 'security_officer'. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `пустыми строками`.
         content:
           application/json:
             schema:
@@ -448,7 +448,7 @@ paths:
             type: string
             format: uuid
       requestBody:
-        description: Поле status может быть Администратор или пустая строка. При значении Администратор поле current_password должно быть пустой `null`.
+        description: Поле status может быть Администратор или пустая строка. При значении Администратор поле current_password должно быть `пустой`.
         content:
           application/json:
             schema:
@@ -492,7 +492,7 @@ paths:
         required: true
       responses:
         '200':
-          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `пустыми строками`.
           content:
             application/json:
               schema:
@@ -523,7 +523,7 @@ paths:
         required: true
       responses:
         '200':
-          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `пустыми строками`.
           content:
             application/json:
               schema:
@@ -542,7 +542,7 @@ paths:
       summary: Список сотрудников и закрепленных за ними объектов
       responses:
         '200':
-          description: match_id - id закрепления аккаунта за конкретным объектом. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+          description: match_id - id закрепления аккаунта за конкретным объектом. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `пустыми строками`.
           content:
             application/json:
               schema:
@@ -558,7 +558,7 @@ paths:
         - Объекты и аккаунты
       summary: Закрепление сотрудника за объектами
       requestBody:
-        description: object_ids - список id объектов для закрепления. Если тип аккаунта - сотрудник охраны, отправляется список из одного id. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+        description: object_ids - список id объектов для закрепления. Если тип аккаунта - сотрудник охраны, отправляется список из одного id. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `пустыми строками`.
         content:
           application/json:
             schema:
@@ -593,7 +593,7 @@ paths:
       summary: Архив сотрудников и закрепленных за ними объектов (неактивные закрепления)
       responses:
         '200':
-          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `пустыми строками`.
           content:
             application/json:
               schema:
@@ -632,9 +632,6 @@ paths:
                     name:
                       type: string
                       example: 'ГМЦ'
-                    match_id:
-                      type: string
-                      format: uuid
         '400':
           description: Bad request
         '401':
@@ -696,7 +693,7 @@ paths:
         - Объекты и аккаунты
       summary: Расширенные поиск по справочнику закрепления
       requestBody:
-        description: objects - список id объектов. При неиспользовании какого-либо поля, в request посылается `пустая строка`. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+        description: objects - список id объектов. При неиспользовании какого-либо поля, в request посылается `пустая строка`. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `пустыми строками`.
         content:
           application/json:
             schema:
@@ -717,7 +714,7 @@ paths:
                     format: uuid
       responses:
         '200':
-          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `пустыми строками`.
           content:
             application/json:
               schema:
@@ -735,7 +732,7 @@ paths:
         - Объекты и аккаунты
       summary: Расширенные поиск по архиву справочника закрепления
       requestBody:
-        description: objects - список id объектов. При неиспользовании какого-либо поля, в request посылается `null`. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+        description: objects - список id объектов. При неиспользовании какого-либо поля, в request посылается `пустая строка`. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `пустыми строками`.
         content:
           application/json:
             schema:
@@ -756,7 +753,7 @@ paths:
                     format: uuid
       responses:
         '200':
-          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `пустыми строками`.
           content:
             application/json:
               schema:
@@ -800,7 +797,7 @@ paths:
                     date_from:
                       type: string
                       format: datetime
-                      example: '2019-09-08 09:12:12.473393'
+                      example: '2019-09-08'
                     code:
                       type: string
                       example: '123asd'
@@ -829,7 +826,7 @@ paths:
                     date_from:
                       type: string
                       format: datetime
-                      example: '2019-09-08 09:12:12.473393'
+                      example: '2019-09-08'
                     code:
                       type: string
                       example: '123asd'
@@ -871,7 +868,7 @@ paths:
                     date_from:
                       type: string
                       format: datetime
-                      example: '2019-09-08 09:12:12.473393'
+                      example: '2019-09-08'
                     code:
                       type: string
                       example: '123asd'
@@ -930,7 +927,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: Поля не соответствующего типа записи равны `null`. В случае разового пропуска поле to_date равно пустой строке. `Работает также в роли истории заявки. Отображаются только удаленные, аннулированные, погашенные или истекшие записи заявки`.
+          description: Поля не соответствующего типа записи равны `пустым строкам`. В случае разового пропуска поле to_date равно полю from_date. `Работает также в роли истории заявки. Отображаются только удаленные, аннулированные, погашенные или истекшие записи заявки`.
           content:
             application/json:
               schema:
@@ -957,7 +954,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: Поля не соответствующего типа заявки равны `null`. В случае разового пропуска поле to_date равно пустой строке.
+          description: Поля не соответствующего типа заявки равны `пустой строке`. В случае разового пропуска поле to_date равно полю from_date.
           content:
             application/json:
               schema:
@@ -1054,7 +1051,7 @@ paths:
             type: string
             format: uuid
       requestBody:
-        description: Поля не соответствующего типа записи должны быть равны `null`. В случае разового пропуска поле to_date равно пустой строке.
+        description: Поля не соответствующего типа записи должны быть равны `пустой стрроке`. В случае разового пропуска поле to_date равно полю from_date.
         content:
           application/json:
             schema:
@@ -1087,11 +1084,11 @@ paths:
                 from_date:
                   type: string
                   format: datetime
-                  example: '2023-09-08 09:12:12.473393'
+                  example: '2023-09-08'
                 to_date:
                   type: string
                   format: datetime
-                  example: '2023-09-08 09:12:12.473393'
+                  example: '2023-09-08'
                 note:
                   type: string
                   example: 'SomeNote'
@@ -1118,7 +1115,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: Поля не соответствующего типа заявки должны быть равны `null`. В случае разового пропуска поле to_date равно пустой строке.
+          description: Поля не соответствующего типа заявки должны быть равны `пустой строке`. В случае разового пропуска поле to_date равно полю from_date.
           content:
             application/json:
               schema:
@@ -1163,11 +1160,11 @@ paths:
                     from_date:
                       type: string
                       format: datetime
-                      example: '2023-09-08 09:12:12.473393'
+                      example: '2023-09-08'
                     to_date:
                       type: string
                       format: datetime
-                      example: '2023-09-08 09:12:12.473393'
+                      example: '2023-09-08'
                     note:
                       type: string
                       example: 'SomeNote'
@@ -1190,6 +1187,7 @@ paths:
             type: string
             format: uuid
       requestBody:
+        description: Диапазон поля type - 'for_once', 'for_long_time'.
         content:
           application/json:
             schema:
@@ -1216,7 +1214,7 @@ paths:
             type: string
             format: uuid
       requestBody:
-        description: Данные для добавления в заявку
+        description: Диапазон поля type - 'for_once', 'for_long_time'.
         content:
           application/json:
             schema:
@@ -1235,7 +1233,7 @@ paths:
         - Заявки
       summary: Расширенный поиск по заявкам
       requestBody:
-        description: При не использовании фильтров значения полей равны пустой строке. Диапазон поля type:'for_once', 'for_long_time'. При значении "for_once" поле to_date являетьс пустой стракой.
+        description: При не использовании фильтров значения полей равны `пустой строке`. Диапазон поля type:'for_once', 'for_long_time'. При значении "for_once" поле to_date равняется полю from_date.
         content:
             application/json:
               schema:
@@ -1270,11 +1268,11 @@ paths:
                   from_date:
                     type: string
                     format: datetime
-                    example: '2023-09-08 09:12:12.473393'
+                    example: '2023-09-08'
                   to_date:
                     type: string
                     format: datetime
-                    example: '2023-09-08 09:12:12.473393'
+                    example: '2023-09-08'
                   note:
                     type: string
                     example: 'SomeNote'
@@ -1323,11 +1321,11 @@ paths:
                     from_date:
                       type: string
                       format: datetime
-                      example: '2023-09-08 09:12:12.473393'
+                      example: '2023-09-08'
                     to_date:
                       type: string
                       format: datetime
-                      example: '2023-09-08 09:12:12.473393'
+                      example: '2023-09-08'
                     note:
                       type: string
                       example: 'SomeNote'
@@ -1571,11 +1569,11 @@ components:
         from_date:
           type: string
           format: datetime
-          example: '2023-09-08 09:12:12.473393'
+          example: '2023-09-08'
         to_date:
           type: string
           format: datetime
-          example: '2023-09-08 09:12:12.473393'
+          example: '2023-09-08'
         note:
           type: string
           example: 'SomeNote'
@@ -1597,11 +1595,11 @@ components:
         from_date:
           type: string
           format: datetime
-          example: '2023-09-08 09:12:12.473393'
+          example: '2023-09-08'
         to_date:
           type: string
           format: datetime
-          example: '2023-09-08 09:12:12.473393'
+          example: '2023-09-08'
         note:
           type: string
           example: 'SomeNote'
@@ -1623,11 +1621,11 @@ components:
         from_date:
           type: string
           format: datetime
-          example: '2023-09-08 09:12:12.473393'
+          example: '2023-09-08'
         to_date:
           type: string
           format: datetime
-          example: '2023-09-08 09:12:12.473393'
+          example: '2023-09-08'
         note:
           type: string
           example: 'SomeNote'
