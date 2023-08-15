@@ -586,27 +586,6 @@ paths:
         '401':
           description: Unauthorized
   
-  /object/accounts/{MatchId}:
-    delete:
-      tags:
-        - Объекты и аккаунты
-      summary: Удаление конкретного закрепления аккаунта за объектом
-      parameters:
-        - name: MatchId
-          description: id закрепления аккаунта за конкретным объектом
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
-      responses:
-        '204':
-          description: No content
-        '400':
-          description: Bad request
-        '401':
-          description: Unauthorized
-  
   /account_to_objects/archive:
     get:
       tags:
@@ -687,6 +666,25 @@ paths:
       responses:
         '200':
           description: successful operation
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+    delete:
+      tags:
+        - Объекты и аккаунты
+      summary: Удаление закреплений аккаунта
+      parameters:
+        - name: AccountId
+          description: id аккаунта для удаления закреплений
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: No content
         '400':
           description: Bad request
         '401':
