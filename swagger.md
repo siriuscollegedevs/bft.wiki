@@ -1051,7 +1051,7 @@ paths:
             type: string
             format: uuid
       requestBody:
-        description: Поля не соответствующего типа записи должны быть равны `пустой стрроке`. В случае разового пропуска поле to_date равно полю from_date.
+        description: Поля не соответствующего типа записи должны быть равны `пустой стрроке`. В случае разового пропуска поле to_date равно полю from_date. Диапазон поля type - for_once, for_long_time
         content:
           application/json:
             schema:
@@ -1115,7 +1115,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: Поля не соответствующего типа заявки должны быть равны `пустой строке`. В случае разового пропуска поле to_date равно полю from_date.
+          description: Поля не соответствующего типа заявки должны быть равны `пустой строке`. В случае разового пропуска поле to_date равно полю from_date. Диапазон поля type - for_once, for_long_time.
           content:
             application/json:
               schema:
