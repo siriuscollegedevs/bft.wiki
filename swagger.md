@@ -1112,7 +1112,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: "Диапазон поля `action`: deleted, canceled, outdated, modified, created, closed. Поля не соответствующего типа заявки должны быть равны `пустой строке`. В случае разового пропуска поле to_date равно полю from_date. Диапазон поля type - for_once, for_long_time."
+          description: "Диапазон поля `action`: deleted, canceled - аннулирована, outdated - истек срок действия, modified, created, closed - погашена. Поля не соответствующего типа заявки должны быть равны `пустой строке`. В случае разового пропуска поле to_date равно полю from_date. Диапазон поля type - for_once, for_long_time."
           content:
             application/json:
               schema:
