@@ -175,7 +175,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: successful operation
+          description: "Диапозон поля `action`: deleted, modified, created"
           content:
             application/json:
               schema:
@@ -232,7 +232,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Account_post'
+              $ref: '#/components/schemas/Account_post_put'
         required: true
       responses:
         '201':
@@ -339,7 +339,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `null`.
+          description: "Диапазон поля `action`: deleted, modified, created, password_changed. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу 'Сотрудник охраны КПП1', поля `first_name` и `surname` являются `null`."
           content:
             application/json:
               schema:
@@ -1112,7 +1112,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: Поля не соответствующего типа заявки должны быть равны `пустой строке`. В случае разового пропуска поле to_date равно полю from_date. Диапазон поля type - for_once, for_long_time.
+          description: "Диапазон поля `action`: deleted, canceled, outdated, modified, created, closed. Поля не соответствующего типа заявки должны быть равны `пустой строке`. В случае разового пропуска поле to_date равно полю from_date. Диапазон поля type - for_once, for_long_time."
           content:
             application/json:
               schema:
