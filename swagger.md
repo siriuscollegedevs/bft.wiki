@@ -799,8 +799,8 @@ paths:
                       format: datetime
                       example: '2019-09-08'
                     code:
-                      type: string
-                      example: '123asd'
+                      type: integer
+                      example: 123
         '400':
           description: Bad request
         '401':
@@ -828,8 +828,8 @@ paths:
                       format: datetime
                       example: '2019-09-08'
                     code:
-                      type: string
-                      example: '123asd'
+                      type: integer
+                      example: 123
         '400':
           description: Bad request
         '401':
@@ -847,9 +847,6 @@ paths:
             schema:
               type: object
               properties:
-                code:
-                  type: string
-                  example: '128'
                 object_ids:
                   type: array
                   items:
@@ -870,8 +867,8 @@ paths:
                       format: datetime
                       example: '2019-09-08'
                     code:
-                      type: string
-                      example: '123asd'
+                      type: integer
+                      example: 123
         '400':
           description: Bad request
         '401':
