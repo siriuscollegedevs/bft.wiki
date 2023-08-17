@@ -542,7 +542,7 @@ paths:
       summary: Список сотрудников и закрепленных за ними объектов
       responses:
         '200':
-          description: match_id - id закрепления аккаунта за конкретным объектом. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `пустыми строками`.
+          description: Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `пустыми строками`.
           content:
             application/json:
               schema:
@@ -619,7 +619,7 @@ paths:
             format: uuid
       responses:
         '200':
-          description: match_id - id закрепления аккаунта за конкретным объектом.
+          description: Список с id и названием объекта
           content:
             application/json:
               schema:
@@ -1528,14 +1528,8 @@ components:
         objects:
           type: array
           items:
-            type: object
-            properties:
-              match_id:
-                type: string
-                format: uuid
-              name:
-                type: string
-                example: 'ГМЦ'
+            type: string
+            example: 'ГМЦ'
     Record:
       type: object
       properties:
