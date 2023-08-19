@@ -765,7 +765,7 @@ paths:
         '401':
           description: Unauthorized
 
-  /request/all:
+  /request/requests:
     post:
       tags:
         - Заявки
@@ -807,10 +807,22 @@ paths:
           description: Unauthorized
   
   /request/archive:
-    get:
+    post:
       tags:
         - Заявки
       summary: Просмотр архива заявок
+      requestBody:
+        description: Список id объектов для просмотра их заявок. Если тип аккаунта сотрудник охраны, передается список из 1 id.
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
       responses:
         '200':
           description: successful operation
@@ -1139,9 +1151,11 @@ paths:
                     modified_by:
                       type: string
                       example: 'username1'
-                    object:
-                      type: string
-                      example: 'ГМЦ'
+                    objects:
+                      type: array
+                      items:
+                        type: string
+                        example: "ГМЦ"
                     type:
                       type: string
                       example: 'for_once'
@@ -1542,9 +1556,11 @@ components:
         car_model:
           type: string
           example: 'someCarModel'
-        object:
-          type: string
-          example: 'ГМЦ'
+        objects:
+          type: array
+          items:
+            type: string
+            example: "ГМЦ"
         type:
           type: string
           example: 'for_once'
