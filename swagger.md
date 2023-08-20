@@ -794,10 +794,9 @@ paths:
                     id:
                       type: string
                       format: uuid
-                    date_from:
+                    timestamp:
                       type: string
-                      format: datetime
-                      example: '2019-09-08'
+                      format: date
                     code:
                       type: integer
                       example: 123
@@ -835,10 +834,9 @@ paths:
                     id:
                       type: string
                       format: uuid
-                    date_from:
+                    timestamp:
                       type: string
-                      format: datetime
-                      example: '2019-09-08'
+                      format: date
                     code:
                       type: integer
                       example: 123
@@ -877,6 +875,9 @@ paths:
                     code:
                       type: integer
                       example: 123
+                    timestamp:
+                      type: string
+                      format: date
         '400':
           description: Bad request
         '401':
