@@ -874,10 +874,6 @@ paths:
                     id:
                       type: string
                       format: uuid
-                    date_from:
-                      type: string
-                      format: datetime
-                      example: '2019-09-08'
                     code:
                       type: integer
                       example: 123
