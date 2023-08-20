@@ -982,8 +982,8 @@ paths:
             type: string
             format: uuid
       responses:
-        '200':
-          description: successful operation
+        '201':
+          description: no content
         '400':
           description: Bad request
         '401':
