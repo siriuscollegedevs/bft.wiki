@@ -1297,6 +1297,9 @@ paths:
                     request_id:
                       type: string
                       format: uuid
+                    code:
+                      type: integer
+                      example: 123
                     id:
                       type: string
                       format: uuid
@@ -1403,6 +1406,9 @@ paths:
                     request_id:
                       type: string
                       format: uuid
+                    code: 
+                      type: integer
+                      example: 123
                     id:
                       type: string
                       format: uuid
