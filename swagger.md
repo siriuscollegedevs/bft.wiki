@@ -318,7 +318,7 @@ paths:
             type: string
             format: uuid
       responses:
-        '200':
+        '204':
           description: successful operation
         '400':
           description: Bad request
@@ -983,7 +983,7 @@ paths:
             type: string
             format: uuid
       responses:
-        '201':
+        '204':
           description: no content
         '400':
           description: Bad request
@@ -1038,7 +1038,7 @@ paths:
             type: string
             format: uuid
       responses:
-        '200':
+        '204':
           description: successful operation
         '400':
           description: Bad request
