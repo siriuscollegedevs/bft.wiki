@@ -1524,7 +1524,14 @@ paths:
                     example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
         '400':
           description: невалидные данные
-
+  /auth/clear:
+    get:
+      tags:
+        - Аутентификация
+      summary: Очистка cookie браузера
+      responses:
+        '200':
+          description: В cookie передается refresh токен
 security:
   - bearerAuth: []
 
