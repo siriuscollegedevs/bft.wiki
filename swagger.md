@@ -1453,7 +1453,30 @@ paths:
           description: Bad request
         '401':
           description: Unauthorized
-
+  /request/records:
+    delete:
+      tags:
+        - Записи
+      summary: Удаление нескольких записей
+      requestBody:
+        description: Список id записей для удаления.
+        content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ids:
+                    type: array
+                    items:
+                      type: string
+                      format: uuid
+      responses:
+        '204':
+          description: no content
+        '400':
+          description: bad request
+        '401':
+          description: Unauthorized
 
   /auth/login:
     post:
