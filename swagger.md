@@ -989,6 +989,42 @@ paths:
           description: Bad request
         '401':
           description: Unauthorized
+  /request/information/{RequestId}:
+    get:
+      tags:
+        - Заявки
+      summary: Просмотр заявки
+      parameters:
+        - name: RequestId
+          in: path
+          description: id заявки
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: object_ids - id объектов, закрепленных за данной заявкой
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  timestamp:
+                      type: string
+                      format: datetime
+                      example: '2019-09-08 09:12:12.473393'
+                  code:
+                    type: integer
+                    example: 123
+                  object_ids:
+                    type: array
+                    items:
+                      type: string
+                      format: uuid
 
   /request/record/change_status/{RecordId}:
     put:
@@ -1025,6 +1061,68 @@ paths:
           description: Unauthorized
 
   /request/record/{RecordId}:
+    get:
+      tags:
+        - Записи
+      summary: Просмотр записи
+      parameters:
+        - name: RecordId
+          in: path
+          description: id заявки
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Поля не соответствующего типа заявки равны `пустой строке`. В случае разового пропуска поле to_date равно полю from_date. Диапазон поля type - for_once, for_long_time. Диапзон поля action - deleted, canceled - аннулирована, outdated - истек срок действия, modified, created, closed - погашена.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  timestamp:
+                    type: string
+                    format: datetime
+                    example: '2019-09-08 09:12:12.473393'
+                  action:
+                    type: string
+                    example: 'created'
+                  car_number:
+                    type: string
+                    example: 'У569ТО'
+                  car_brand:
+                    type: string
+                    example: 'someCarBrand'
+                  car_model:
+                    type: string
+                    example: 'someCarModel'
+                  type:
+                    type: string
+                    example: 'for_once'
+                  first_name:
+                    type: string
+                    example: 'Иван'
+                  surname:
+                    type: string
+                    example: 'Иванов'
+                  last_name:
+                    type: string
+                    example: 'Петрушка'
+                  from_date:
+                    type: string
+                    format: datetime
+                    example: '2023-09-08'
+                  to_date:
+                    type: string
+                    format: datetime
+                    example: '2023-09-08'
+                  note:
+                    type: string
+                    example: 'SomeNote'
     delete:
       tags:
         - Записи
