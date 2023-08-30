@@ -18,7 +18,7 @@ tags:
 
 
 paths:
-  /objects:
+  /objects/all:
     get:
       tags:
         - Объекты
@@ -41,7 +41,7 @@ paths:
         '401':
           description: Unauthorized
   
-  /objects/archive:
+  /objects/all/archive:
     get:
       tags:
         - Объекты
@@ -188,7 +188,7 @@ paths:
           description: Unauthorized
 
 
-  /accounts:
+  /accounts/all:
     get:
       tags:
         - Аккаунты
@@ -205,7 +205,7 @@ paths:
         '401':
           description: Unauthorized
   
-  /accounts/archive:
+  /accounts/all/archive:
     get:
       tags:
         - Аккаунты
