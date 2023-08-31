@@ -1,8 +1,16 @@
-Находясь в папке bft прописываем:
+1. Клонируем git репозиторий:
+
+`git clone https://github.com/siriuscollegedevs/bft.git`
+
+2. Переходим в папку bft:
+
+`cd bft`
+
+3. Находясь в папке bft прописываем:
 
 `docker compose up --build`
 
-Ждем поднятия сервера и, когда джанго пропишет следующие строки:
+4. Ждем поднятия сервера и, когда джанго пропишет следующие строки:
 
 `django_bft    | Starting development server at http://0.0.0.0:8000/`
 
