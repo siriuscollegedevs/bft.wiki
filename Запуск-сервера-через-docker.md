@@ -9,3 +9,8 @@
 `django_bft    | Quit the server with CONTROL-C.`
 
 Переходим на url: `http://localhost:49558/`
+
+
+Дефолтный аккаунт администратора:
+Логин: `admin`
+Пароль: `admin`
