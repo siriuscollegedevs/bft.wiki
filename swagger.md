@@ -553,38 +553,6 @@ paths:
           description: Bad request
         '401':
           description: Unauthorized
-    post:
-      tags:
-        - Объекты и аккаунты
-      summary: Закрепление сотрудника за объектами
-      requestBody:
-        description: object_ids - список id объектов для закрепления. Если тип аккаунта - сотрудник охраны, отправляется список из одного id. Если аккаунт общего типа, в `last_name` записывается название аккаунта по типу "Сотрудник охраны КПП1", поля `first_name` и `surname` являются `пустыми строками`.
-        content:
-          application/json:
-            schema:
-              properties:
-                first_name:
-                  type: string
-                  example: 'Иван'
-                last_name:
-                  type: string
-                  example: 'Иванов'
-                surname:
-                  type: string
-                  example: 'Иванович'
-                object_ids:
-                  type: array
-                  items:
-                    type: string
-                    format: uuid
-        required: true
-      responses:
-        '201':
-          description: created
-        '400':
-          description: Bad request
-        '401':
-          description: Unauthorized
   
   /account_to_objects/archive:
     get:
@@ -632,6 +600,37 @@ paths:
                     name:
                       type: string
                       example: 'ГМЦ'
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+    post:
+      tags:
+        - Объекты и аккаунты
+      summary: Закрепление сотрудника за объектами
+      parameters:
+        - name: AccountId
+          description: id аккаунта
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        description: object_ids - список id объектов для закрепления. Если тип аккаунта - сотрудник охраны, отправляется список из одного id.
+        content:
+          application/json:
+            schema:
+              properties:
+                object_ids:
+                  type: array
+                  items:
+                    type: string
+                    format: uuid
+        required: true
+      responses:
+        '201':
+          description: created
         '400':
           description: Bad request
         '401':
